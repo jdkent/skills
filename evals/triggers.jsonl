@@ -1,0 +1,52 @@
+{"prompt": "please write your proposal to a design doc and say how you'd implement.", "expect": ["designing"], "not": [], "origin": "exploring-designs did not fire", "ok": []}
+{"prompt": "but if I changed the code to only use studyset_studies, would that be a cleaner interface or would I run into problems?", "expect": ["designing"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "here are other labels for \"table type\": How should I list the different tables? what categories should I use?", "expect": ["designing"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "for the liscense issue and some of the metadata representation, you can take inspiration from https://github.com/neuromechanist/opencite", "expect": ["designing"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "should the architecture change/should those examples be over-represented in training so that the distant cells can be used", "expect": ["designing"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "please audit the choices you made for v2, what assumptions did you make, are they correct?", "expect": ["grounding"], "not": [], "origin": "grounding did not fire", "ok": []}
+{"prompt": "And should the learning rate be lr/10? What was the quantative justification for that?", "expect": ["grounding"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "and did you meticulously go through a paper to ensure the citation indices resolve correctly?", "expect": ["grounding"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "please research the CMH, and the other correction if the stratification is not constant, download and read the relevant literature.", "expect": ["grounding"], "not": [], "origin": "TP", "ok": []}
+{"prompt": "please implement these changes and ensure the separation of concerns by checking NiMARE for duplicated code. mathematically/algebraically verify that the algorithms are working with the assumptions intact", "expect": ["implementing"], "not": ["testing"], "origin": "vcr-testing fired; no tests asked", "ok": ["grounding", "simplifying"]}
+{"prompt": "I'm giving you permission to ssh into neurostore.xyz and look at /var/www/neurostore to see why the admin interface is not working for the pondie-ingester, it 504s when I try to edit.", "expect": ["debugging"], "not": [], "origin": "localizing did not fire", "ok": []}
+{"prompt": "on staging using my github account I'm getting record not found errors for my studysets, how is there a mismatch between what's being requested and what's on the database?", "expect": ["debugging"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "why are there stub pubmed abstracts? did the pdf download path help catch any missing papers?", "expect": ["debugging"], "not": [], "origin": "FN data-gap", "ok": []}
+{"prompt": "what things accounts for the gap in recall? please hypothesize reason(s) for each meta-analysis", "expect": ["debugging"], "not": [], "origin": "FN data-gap", "ok": []}
+{"prompt": "was the bug fixed?", "expect": ["debugging"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "windows tests are not passing: https://github.com/neurostuff/NiMARE/actions/runs/37726434979/job/113145592339?pr=1177", "expect": ["debugging"], "not": [], "origin": "TP", "ok": ["choosing-environment"]}
+{"prompt": "for each of the nimare issues you identified, could you create a new branch for each bug and fix each one with the minimal code changes required to fix?", "expect": ["debugging", "implementing"], "not": ["preserving-behavior"], "origin": "'minimal' = smallest fix, not parity", "ok": []}
+{"prompt": "could you make your suggested minimal patch on a branch?", "expect": ["implementing"], "not": ["preserving-behavior"], "origin": "FN", "ok": []}
+{"prompt": "build it please", "expect": ["implementing"], "not": ["preserving-behavior"], "origin": "preserving-behavior FP", "ok": []}
+{"prompt": "we ran out of RAM", "expect": ["profiling"], "not": [], "origin": "profiling did not fire", "ok": []}
+{"prompt": "are you training as quickly as possible? (is it possible to parallelize?", "expect": ["profiling"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "where is the largest difference of speed now?", "expect": ["profiling"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "could you apply any of the optimizations that have been applied to ALE/MKDAChi2 to ALEsubtraction? it is getting an out of memory error.", "expect": ["profiling"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "relative to master is this code faster (based on the scaling benchmark?)", "expect": ["profiling"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "studysets/{id} PUTs take 8-10 seconds to complete with a little over 1000 studies, this should be around a second. Please confirm this behavior by running your own example of a PUT on a 1000 study studyset, (profiling it)", "expect": ["profiling"], "not": ["reviewing"], "origin": "code-review fired instead", "ok": []}
+{"prompt": "please handle clipping consistently throughout the codebase, and implement the copy parameter to do in place mutations when it doesn't change public facing behavior.", "expect": ["propagating"], "not": ["testing"], "origin": "vcr/refactor fired instead", "ok": ["implementing", "preserving-behavior"]}
+{"prompt": "I need to save space, I cannot use float64, can the computations be done with float32 precision (or lower) consistently throughout the codebase?", "expect": ["propagating", "profiling"], "not": [], "origin": "FN", "ok": ["preserving-behavior"]}
+{"prompt": "should the migration heads be synced/aligned?", "expect": ["propagating"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "keep the factorial specific notes to factor and conditions. eliminate everywhere else", "expect": ["pruning"], "not": [], "origin": "FN", "ok": ["propagating"]}
+{"prompt": "please audit the normalization scripts to ensure rationalization goes into documentation and not code, code comments/documentation should be succinct", "expect": ["pruning"], "not": [], "origin": "pruning did not fire", "ok": ["reviewing"]}
+{"prompt": "add planned as an option.", "expect": [], "not": ["pruning"], "origin": "pruning FP", "ok": []}
+{"prompt": "this code is very repetitive, please simplify the datastructures so that only only one is needed for usage", "expect": ["simplifying"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "please review dsl.py to make sure code is DRY and there are single sources of truth, please plan a refactor if the code is not clean.", "expect": ["simplifying"], "not": [], "origin": "FN", "ok": ["reviewing"]}
+{"prompt": "please audit the extraction workflow again to identify code that is unused/dead code or improperly wired into the workflow", "expect": ["simplifying"], "not": [], "origin": "FN", "ok": ["reviewing"]}
+{"prompt": "ignore studyset_execution.py if possible, it appears to be bloat from a previous refactor, the goal of this refactor should be to reduce complexity of code/amount of code. not increase it.", "expect": ["simplifying"], "not": ["implementing"], "origin": "iifc fired", "ok": []}
+{"prompt": "claude made further changes, please review all the code changes relative to the head of the main branch and look for code smells/anti-patterns, and review from a software architect and software engineer POV.", "expect": ["reviewing"], "not": [], "origin": "code-review did not fire", "ok": []}
+{"prompt": "as a professional python developer, please critically review dsl.py, and determine if the code is DRY and written in a maintainable way with good software patterns.", "expect": ["reviewing"], "not": [], "origin": "TP", "ok": ["simplifying"]}
+{"prompt": "I left a review with comments on github I would like you to respond to and maybe refactor depending on your answers", "expect": ["answering-reviews"], "not": ["pruning"], "origin": "no skill existed", "ok": []}
+{"prompt": "did you respond to all my comments on the open PRs in ns-pond-ingestionw-workflow?", "expect": ["answering-reviews"], "not": [], "origin": "no skill existed", "ok": []}
+{"prompt": "github left a tuple sizing comment: https://github.com/neurostuff/neurostore/pull/1826/changes", "expect": ["answering-reviews"], "not": [], "origin": "no skill existed", "ok": []}
+{"prompt": "please write a test for it.", "expect": ["testing"], "not": [], "origin": "vcr-testing did not fire", "ok": []}
+{"prompt": "please check the real project pipeline api and design the tests around inputs that actually exist", "expect": ["testing"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "please start writing integration tests using .env, the neurostuff organization, and pytest-recording to get actual responses.", "expect": ["testing"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "could you add the relevant files and cassettes to a commit?", "expect": [], "not": [], "origin": "FN", "ok": ["testing"]}
+{"prompt": "use .nimare-3.11 environment", "expect": ["choosing-environment"], "not": ["reviewing", "implementing", "testing"], "origin": "env-discovery missed; others fired", "ok": []}
+{"prompt": "there is like a venv you should use", "expect": ["choosing-environment"], "not": [], "origin": "FN", "ok": []}
+{"prompt": "the docker build runs on main (not tagged builds) so I want those to build successfully too.", "expect": ["debugging"], "not": [], "origin": "FN", "ok": ["choosing-environment"]}
+{"prompt": "could you help me rewrite the summary section of my CV?", "expect": [], "not": ["choosing-environment", "implementing", "reviewing", "testing"], "origin": "FP: non-code request loaded env-discovery", "ok": []}
+{"prompt": "could you pull the author names out of this PDF and see which of them appear in this spreadsheet?", "expect": [], "not": ["choosing-environment", "implementing", "testing"], "origin": "FP: one-off data task loaded the bundle", "ok": []}
+{"prompt": "could you make the user density map more high resoluion? I'm putting it on a poster", "expect": [], "not": ["implementing", "designing"], "origin": "iifc FP: cosmetic", "ok": []}
+{"prompt": "submenus are on the save level as the top level, they should be indented and the icon should be different (like a list):", "expect": [], "not": ["designing"], "origin": "iifc FP: cosmetic", "ok": []}
+{"prompt": "Yes. With this subset, can I train a classifier to distinguish n-back vs flanker analyses?", "expect": [], "not": ["implementing", "testing", "choosing-environment"], "origin": "Q&A loaded the bundle", "ok": []}

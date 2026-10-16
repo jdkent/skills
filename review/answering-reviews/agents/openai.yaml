@@ -1,0 +1,3 @@
+interface:
+  display_name: "Answering Reviews"
+  short_description: "Reply to every PR review thread"

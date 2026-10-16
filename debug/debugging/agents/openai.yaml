@@ -1,0 +1,3 @@
+interface:
+  display_name: "Debugging"
+  short_description: "Reproduce, name the cause, fix minimally"

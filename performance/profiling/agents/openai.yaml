@@ -1,0 +1,3 @@
+interface:
+  display_name: "Profiling"
+  short_description: "Measure growth, find the cost, prove speedups"

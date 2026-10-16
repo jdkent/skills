@@ -1,0 +1,3 @@
+interface:
+  display_name: "Simplifying"
+  short_description: "DRY, dead code, one source of truth"
