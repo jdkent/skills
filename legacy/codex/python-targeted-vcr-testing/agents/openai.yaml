@@ -1,0 +1,3 @@
+interface:
+  display_name: "Python Targeted Vcr Testing"
+  short_description: "Targeted pytest runs with pytest-vcr preferred over API mocks"

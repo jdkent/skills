@@ -1,0 +1,3 @@
+interface:
+  display_name: "Multi Perspective Code Review"
+  short_description: "Review code with architect, engineering, DB, and TS lenses"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Orchestrated Delivery Workflow"
+  short_description: "Sequence env discovery, implementation, targeted testing, and review"

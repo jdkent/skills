@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor Optimize Code"
+  short_description: "Refactor and optimize code safely."
+  default_prompt: "Use this skill when Codex needs to refactor or optimize a specific function or class while preserving behavior and validating performance, memory, and correctness."

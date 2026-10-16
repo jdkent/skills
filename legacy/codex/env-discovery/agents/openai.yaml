@@ -1,0 +1,3 @@
+interface:
+  display_name: "Env Discovery"
+  short_description: "Auto-select compose/docker/.venv/uv runtime before execution"

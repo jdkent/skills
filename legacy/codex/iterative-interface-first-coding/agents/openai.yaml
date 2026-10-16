@@ -1,0 +1,3 @@
+interface:
+  display_name: "Iterative Interface First Coding"
+  short_description: "Interface-first, test-first iterative implementation with DRY refactors"
