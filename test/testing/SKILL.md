@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Testing with tests that would fail if the code were wrong, built from real inputs and recorded real responses, run at the narrowest scope that settles the question. Use when the user asks to write, fix or extend tests, add integration tests or VCR cassettes against a real API, says tests should be designed around inputs that actually exist, asks whether tests are more than trivial, or a suite fails or got slower.
+description: Testing with tests that would fail if the code were wrong, built from real inputs and recorded real responses, run at the narrowest scope that settles the question. Use when the user asks to write, fix or extend tests, add integration tests or VCR cassettes against a real API, says tests should be designed around inputs that actually exist, asks whether tests are more than trivial, asks for mutation testing or property-based (Hypothesis) tests, or a suite fails or got slower.
 ---
 
 # Testing
@@ -17,9 +17,11 @@ description: Testing with tests that would fail if the code were wrong, built fr
 
 5. **Edge cases come from the inputs**, not a generic list: pull distinct values from the real data (empty, null, zero rows, duplicates, unicode, mixed kinds, re-runs) and test those.
 
-6. **Prove the test.** Mutate the code it covers (flip a condition, drop a line) and run it; it must fail. Report the mutations that survived.
+6. **Prove the test.** Mutate the code it covers, one mutation at a time, and run it; it must fail. Report the score and each survivor. The procedure, catalogue and report are in [mutations.md](mutations.md).
 
-7. **Run narrow, then widen**: one test, the file, the module's suite. The full suite runs when the user asks or the change touches shared infrastructure. The environment is `choosing-environment`; a long run waits its estimated duration rather than polling every few seconds.
+7. **Test laws, not snapshots, where a law exists.** Roundtrip (`decode(encode(x)) == x`), idempotence, an invariant (`len(merge(a, b)) <= len(a) + len(b)`), monotonicity, or equivalence to a reference implementation get a Hypothesis property test. The strategy models the valid input space: it encodes constraints (`min_value`, `from_regex`, `@st.composite` for dependent fields) rather than filtering, and its shapes come from what the real data contains (rule 5). With no property and no independent expected value, write no test: a call that only checks nothing crashed adds coverage, not evidence.
+
+8. **Run narrow, then widen**: one test, the file, the module's suite. The full suite runs when the user asks or the change touches shared infrastructure. The environment is `choosing-environment`; a long run waits its estimated duration rather than polling every few seconds.
 
 For a red/green build loop, `tdd`.
 
