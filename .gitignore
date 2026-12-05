@@ -1,2 +1,9 @@
 dist/
 __pycache__/
+
+# Infrastructure details (hosts, users, buckets, paths): kept local, not published.
+ops/neurostuff-ops/SKILL.md
+ops/neurostuff-ops/beast.md
+ops/neurostuff-ops/models.md
+ops/neurostuff-ops/staging.md
+ops/neurostuff-ops/staging-firewall.sh
